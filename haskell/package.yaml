@@ -1,0 +1,70 @@
+name:                type-safe-biophysics
+version:             0.1.0.0
+github:              "MagnetonIO/type-safe-biophysics"
+license:             BSD-3-Clause
+author:              "Matthew Long"
+maintainer:          "matthew@yonedaai.com"
+copyright:           "2025 YonedaAI Research Collective"
+
+extra-source-files:
+- README.md
+- CHANGELOG.md
+
+synopsis:            Type-Safe Biophysics Framework
+category:            Science, Biology, Type Theory
+
+description:         |
+  A framework demonstrating that protein folding is fundamentally type-safe:
+  Anfinsen's thermodynamic hypothesis guarantees that amino acid sequences
+  deterministically map to native structures, analogous to how well-typed
+  programs in dependently typed languages have unique normal forms.
+
+  This library implements the theoretical framework from "The Protein Folding
+  Problem as Type Inference: Why AlphaFold Works."
+
+dependencies:
+- base >= 4.7 && < 5
+
+ghc-options:
+- -Wall
+- -Wcompat
+- -Widentities
+- -Wincomplete-record-updates
+- -Wincomplete-uni-patterns
+- -Wmissing-export-lists
+- -Wmissing-home-modules
+- -Wpartial-fields
+- -Wredundant-constraints
+
+library:
+  source-dirs: src
+  exposed-modules:
+    - TypeSafeBiophysics
+    - TypeSafeBiophysics.Sequence
+    - TypeSafeBiophysics.Structure
+    - TypeSafeBiophysics.Folding
+    - TypeSafeBiophysics.TypeTheory
+    - TypeSafeBiophysics.Proofs
+    - TypeSafeBiophysics.AlphaFold
+
+executables:
+  type-safe-biophysics-exe:
+    main:                Main.hs
+    source-dirs:         app
+    ghc-options:
+    - -threaded
+    - -rtsopts
+    - -with-rtsopts=-N
+    dependencies:
+    - type-safe-biophysics
+
+tests:
+  type-safe-biophysics-test:
+    main:                Spec.hs
+    source-dirs:         test
+    ghc-options:
+    - -threaded
+    - -rtsopts
+    - -with-rtsopts=-N
+    dependencies:
+    - type-safe-biophysics

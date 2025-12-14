@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Type-Safe Biophysics | Protein Folding as Type Inference</title>
+    <meta name="description" content="Why AlphaFold Works: A type-theoretic framework connecting protein folding to type theory. Anfinsen's dogma is type safety.">
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://magnetonio.github.io/type-safe-biophysics/">
+    <meta property="og:title" content="Type-Safe Biophysics | Protein Folding as Type Inference">
+    <meta property="og:description" content="Why AlphaFold Works: Protein folding is type-safe. Anfinsen's dogma guarantees sequences uniquely determine structures.">
+    <meta property="og:image" content="https://magnetonio.github.io/type-safe-biophysics/images/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Type-Safe Biophysics">
+    <meta name="twitter:description" content="Protein folding is type-safe. AlphaFold learns proof search, not physics. A revolutionary framework.">
+    <meta name="twitter:image" content="https://magnetonio.github.io/type-safe-biophysics/images/twitter-card.png">
+
+    <!-- LinkedIn -->
+    <meta property="og:site_name" content="YonedaAI Research">
+    <meta name="author" content="Matthew Long, YonedaAI Collaboration">
+
+    <link rel="stylesheet" href="assets/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <a href="#" class="logo">
+                <span class="logo-symbol">&#128296;</span>
+                <span class="logo-text">Type-Safe Biophysics</span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="#overview">Overview</a></li>
+                <li><a href="#curriculum">Curriculum</a></li>
+                <li><a href="#code">Code</a></li>
+                <li><a href="#prompts">AI Prompts</a></li>
+                <li><a href="#paper">Paper</a></li>
+                <li><a href="https://github.com/MagnetonIO/type-safe-biophysics" class="btn-github">GitHub</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1 class="hero-title">
+                    Protein Folding as<br>
+                    <span class="gradient-text">Type Inference</span>
+                </h1>
+                <p class="hero-subtitle">
+                    A revolutionary framework explaining why AlphaFold works.
+                    Anfinsen's dogma is type safety. Deep learning succeeds because
+                    protein folding is a well-typed problem.
+                </p>
+                <div class="hero-cta">
+                    <a href="#curriculum" class="btn btn-primary">Start Learning</a>
+                    <a href="https://github.com/MagnetonIO/type-safe-biophysics/blob/main/pdf/TypeSafe_Protein_Folding_Paper.pdf" class="btn btn-secondary">Read the Paper</a>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <pre class="code-preview"><code><span class="comment">-- Protein folding as type inference</span>
+<span class="keyword">data</span> <span class="type">Structure</span> (s :: <span class="type">Sequence</span>) <span class="keyword">where</span>
+  <span class="comment">-- Structure depends on sequence</span>
+
+<span class="function">fold</span> :: (s :: <span class="type">Sequence</span>) -> <span class="type">Maybe</span> (<span class="type">Structure</span> s)
+fold s = proofSearch (constraints s)
+
+<span class="comment">-- Anfinsen's Dogma (Type Safety):</span>
+<span class="comment">-- For type-safe sequences,</span>
+<span class="comment">-- |Structure(s)| = 1</span> <span class="ok">✓</span></code></pre>
+            </div>
+        </div>
+    </header>
+
+    <!-- Overview Section -->
+    <section id="overview" class="section">
+        <div class="container">
+            <h2 class="section-title">The Core Insight</h2>
+            <p class="section-intro">
+                AlphaFold's success isn't just "we threw enough compute at it"—it's that
+                <strong>protein folding has the right structure for learning to work</strong>.
+            </p>
+
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">&#128300;</div>
+                    <h3>Type-Safe Folding</h3>
+                    <p>Anfinsen's dogma guarantees sequences uniquely determine structures—exactly like well-typed programs have unique normal forms.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">&#128269;</div>
+                    <h3>Proof Search</h3>
+                    <p>AlphaFold doesn't discover physics—it learns efficient proof search heuristics within a constraint space defined by thermodynamics.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">&#128202;</div>
+                    <h3>MSAs as Type Hints</h3>
+                    <p>Multiple Sequence Alignments provide type annotations that narrow the search space. Co-evolution reveals dependent constraints.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">&#9888;</div>
+                    <h3>Predictive Power</h3>
+                    <p>The framework predicts AlphaFold's failures: IDPs (type underdetermined), prions (non-confluent), shallow MSAs (insufficient annotations).</p>
+                </div>
+            </div>
+
+            <!-- Correspondence Table -->
+            <h3 style="text-align: center; margin-top: 4rem; margin-bottom: 2rem;">The Type-Theoretic Correspondence</h3>
+            <table class="correspondence-table">
+                <thead>
+                    <tr>
+                        <th>Protein Folding</th>
+                        <th>Type Theory</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Amino acid sequence</td>
+                        <td>Type signature</td>
+                    </tr>
+                    <tr>
+                        <td>Native 3D structure</td>
+                        <td>Canonical term / normal form</td>
+                    </tr>
+                    <tr>
+                        <td>Folding process</td>
+                        <td>Term normalization / proof search</td>
+                    </tr>
+                    <tr>
+                        <td>Thermodynamic constraints</td>
+                        <td>Typing rules</td>
+                    </tr>
+                    <tr>
+                        <td>Energy minimum</td>
+                        <td>Normal form</td>
+                    </tr>
+                    <tr>
+                        <td>Chaperone proteins</td>
+                        <td>Type checker / proof assistant</td>
+                    </tr>
+                    <tr>
+                        <td>MSA (evolutionary data)</td>
+                        <td>Type annotations / hints</td>
+                    </tr>
+                    <tr>
+                        <td>Triangle inequality</td>
+                        <td>Refinement type</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- Curriculum Section -->
+    <section id="curriculum" class="section section-dark">
+        <div class="container">
+            <h2 class="section-title">Learning Path</h2>
+            <p class="section-intro">
+                Master type-safe biophysics from foundations to applications.
+            </p>
+
+            <div class="curriculum-timeline">
+                <!-- Module 1 -->
+                <a href="modules/01-anfinsen.html" class="curriculum-module-link">
+                <div class="curriculum-module">
+                    <div class="module-number">01</div>
+                    <div class="module-content">
+                        <h3>Anfinsen's Dogma as Type Safety</h3>
+                        <ul class="module-topics">
+                            <li>The protein folding problem</li>
+                            <li>Anfinsen's thermodynamic hypothesis</li>
+                            <li>The folding funnel</li>
+                            <li>Type safety: |Structure(s)| = 1</li>
+                            <li>Levinthal's paradox and search</li>
+                        </ul>
+                        <div class="module-prereqs">
+                            <strong>Prerequisites:</strong> Basic biochemistry
+                        </div>
+                        <div class="module-cta">Start Learning →</div>
+                    </div>
+                </div>
+                </a>
+
+                <!-- Module 2 -->
+                <a href="modules/02-type-theory.html" class="curriculum-module-link">
+                <div class="curriculum-module">
+                    <div class="module-number">02</div>
+                    <div class="module-content">
+                        <h3>Type Theory Foundations</h3>
+                        <ul class="module-topics">
+                            <li>Types as propositions</li>
+                            <li>Dependent types</li>
+                            <li>The Curry-Howard correspondence</li>
+                            <li>Normal forms and canonicity</li>
+                            <li>Proof search</li>
+                        </ul>
+                        <div class="module-prereqs">
+                            <strong>Prerequisites:</strong> Module 1, basic programming
+                        </div>
+                        <div class="module-cta">Start Learning →</div>
+                    </div>
+                </div>
+                </a>
+
+                <!-- Module 3 -->
+                <a href="modules/03-alphafold.html" class="curriculum-module-link">
+                <div class="curriculum-module">
+                    <div class="module-number">03</div>
+                    <div class="module-content">
+                        <h3>AlphaFold as Proof Search</h3>
+                        <ul class="module-topics">
+                            <li>The Evoformer architecture</li>
+                            <li>MSAs as type annotations</li>
+                            <li>Triangle attention and refinement types</li>
+                            <li>Recycling as iterative proof search</li>
+                            <li>Why AlphaFold works</li>
+                        </ul>
+                        <div class="module-prereqs">
+                            <strong>Prerequisites:</strong> Modules 1-2
+                        </div>
+                        <div class="module-cta">Start Learning →</div>
+                    </div>
+                </div>
+                </a>
+
+                <!-- Module 4 -->
+                <a href="modules/04-failures.html" class="curriculum-module-link">
+                <div class="curriculum-module">
+                    <div class="module-number">04</div>
+                    <div class="module-content">
+                        <h3>Failure Modes & Predictions</h3>
+                        <ul class="module-topics">
+                            <li>IDPs: Type underdetermination</li>
+                            <li>Prions: Non-confluence</li>
+                            <li>Shallow MSAs: Insufficient annotations</li>
+                            <li>Fold-switching proteins</li>
+                            <li>Predicting ML tractability</li>
+                        </ul>
+                        <div class="module-prereqs">
+                            <strong>Prerequisites:</strong> Modules 1-3
+                        </div>
+                        <div class="module-cta">Start Learning →</div>
+                    </div>
+                </div>
+                </a>
+
+                <!-- Module 5 -->
+                <a href="modules/05-evolution.html" class="curriculum-module-link">
+                <div class="curriculum-module">
+                    <div class="module-number">05</div>
+                    <div class="module-content">
+                        <h3>Evolution & Gradual Typing</h3>
+                        <ul class="module-topics">
+                            <li>Evolution: Dynamic typing with death as type checker</li>
+                            <li>Meta-type-systems in biology</li>
+                            <li>Immune system: Sanctioned randomness</li>
+                            <li>Gradual typing in biological systems</li>
+                        </ul>
+                        <div class="module-prereqs">
+                            <strong>Prerequisites:</strong> Modules 1-4
+                        </div>
+                        <div class="module-cta">Start Learning →</div>
+                    </div>
+                </div>
+                </a>
+
+                <!-- Module 6 -->
+                <a href="modules/06-ml-theory.html" class="curriculum-module-link">
+                <div class="curriculum-module">
+                    <div class="module-number">06</div>
+                    <div class="module-content">
+                        <h3>Implications for ML Theory</h3>
+                        <ul class="module-topics">
+                            <li>Type safety as ML tractability predictor</li>
+                            <li>Type-safe vs type-unsafe domains</li>
+                            <li>Case studies across domains</li>
+                            <li>Quantifying type safety</li>
+                            <li>Future directions</li>
+                        </ul>
+                        <div class="module-prereqs">
+                            <strong>Prerequisites:</strong> All previous modules
+                        </div>
+                        <div class="module-cta">Start Learning →</div>
+                    </div>
+                </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Code Section -->
+    <section id="code" class="section">
+        <div class="container">
+            <h2 class="section-title">See It In Action</h2>
+            <p class="section-intro">
+                The Haskell implementation demonstrates type safety in biophysics.
+            </p>
+
+            <div class="code-examples">
+                <div class="code-example">
+                    <h3>Sequence as Type</h3>
+                    <pre><code><span class="comment">-- Amino acid sequence is the TYPE SIGNATURE</span>
+<span class="keyword">type</span> <span class="type">Sequence</span> = [<span class="type">AminoAcid</span>]
+
+<span class="comment">-- Structure DEPENDS on sequence</span>
+<span class="keyword">data</span> <span class="type">Structure</span> (s :: <span class="type">Sequence</span>) <span class="keyword">where</span>
+  <span class="function">MkStructure</span> :: <span class="type">Coordinates</span>
+              -> <span class="type">ConstraintsSatisfied</span> s
+              -> <span class="type">Structure</span> s
+
+<span class="comment">-- The fold function: proof search</span>
+<span class="function">fold</span> :: (s :: <span class="type">Sequence</span>) -> <span class="type">Maybe</span> (<span class="type">Structure</span> s)
+<span class="function">fold</span> s = search (constraints s)</code></pre>
+                </div>
+
+                <div class="code-example">
+                    <h3>Anfinsen's Dogma</h3>
+                    <pre><code><span class="comment">-- For type-safe sequences:</span>
+<span class="comment">-- |Structure(s)| = 1</span>
+
+<span class="keyword">data</span> <span class="type">AnfinsenProof</span> <span class="keyword">where</span>
+  <span class="function">AnfinsenPrf</span>
+    :: <span class="type">Sequence</span>           <span class="comment">-- The type</span>
+    -> <span class="type">Structure</span>          <span class="comment">-- Unique inhabitant</span>
+    -> <span class="type">UniqueMinimum</span>      <span class="comment">-- Proof of uniqueness</span>
+    -> <span class="type">KineticAccessible</span>  <span class="comment">-- Reachable</span>
+    -> <span class="type">AnfinsenProof</span></code></pre>
+                </div>
+
+                <div class="code-example">
+                    <h3>AlphaFold as Proof Search</h3>
+                    <pre><code><span class="comment">-- AlphaFold learns HEURISTICS,</span>
+<span class="comment">-- not physics</span>
+
+<span class="function">runAlphaFold</span> :: <span class="type">Sequence</span> -> <span class="type">MSA</span> -> <span class="type">Structure</span>
+<span class="function">runAlphaFold</span> seq msa =
+  <span class="keyword">let</span> <span class="comment">-- MSA provides type annotations</span>
+      typeHints = extractConstraints msa
+      <span class="comment">-- Evoformer propagates constraints</span>
+      refined = evoformer typeHints
+      <span class="comment">-- Structure module constructs proof</span>
+  <span class="keyword">in</span> constructProof refined</code></pre>
+                </div>
+            </div>
+
+            <div class="cta-box">
+                <h3>Run the Code</h3>
+                <pre class="install-code"><code>git clone https://github.com/MagnetonIO/type-safe-biophysics
+cd type-safe-biophysics/haskell
+stack build && stack exec type-safe-biophysics-exe</code></pre>
+            </div>
+        </div>
+    </section>
+
+    <!-- AI Prompts Section -->
+    <section id="prompts" class="section section-dark">
+        <div class="container">
+            <h2 class="section-title">AI-Native Learning Prompts</h2>
+            <p class="section-intro">
+                Use these prompts with Claude or GPT to deepen your understanding.
+            </p>
+
+            <div class="prompts-grid">
+                <div class="prompt-card">
+                    <h4>&#128300; Explore the Correspondence</h4>
+                    <div class="prompt-text">
+                        "Explain how protein folding maps to type inference. For each biological concept (sequence, structure, folding, chaperones), give the type-theoretic analog and explain why the correspondence holds."
+                    </div>
+                    <p class="prompt-description">Deep dive into the core framework</p>
+                </div>
+
+                <div class="prompt-card">
+                    <h4>&#129504; Understand AlphaFold</h4>
+                    <div class="prompt-text">
+                        "Analyze AlphaFold's Evoformer architecture through the lens of proof search. How does triangle attention enforce geometric constraints? Why does recycling help?"
+                    </div>
+                    <p class="prompt-description">AlphaFold as learned proof search</p>
+                </div>
+
+                <div class="prompt-card">
+                    <h4>&#9888; Predict Failures</h4>
+                    <div class="prompt-text">
+                        "Using the type-theoretic framework, predict which proteins AlphaFold will struggle with. Why do IDPs violate type safety? What makes prions special?"
+                    </div>
+                    <p class="prompt-description">Framework's predictive power</p>
+                </div>
+
+                <div class="prompt-card">
+                    <h4>&#127891; Design Exercise</h4>
+                    <div class="prompt-text">
+                        "Design a Haskell type system for representing protein structures with dependent types. How would you encode the constraint that structure depends on sequence?"
+                    </div>
+                    <p class="prompt-description">Hands-on implementation</p>
+                </div>
+
+                <div class="prompt-card">
+                    <h4>&#128202; Extend the Framework</h4>
+                    <div class="prompt-text">
+                        "How might the type-safety framework extend to other biological problems? Consider RNA folding, protein-protein interactions, and gene regulatory networks."
+                    </div>
+                    <p class="prompt-description">Beyond protein folding</p>
+                </div>
+
+                <div class="prompt-card">
+                    <h4>&#128161; ML Implications</h4>
+                    <div class="prompt-text">
+                        "Using type safety as a predictor, analyze which ML domains should be tractable vs. intractable. What makes protein folding 'type-safe' while open-ended reasoning is 'type-unsafe'?"
+                    </div>
+                    <p class="prompt-description">Broader ML theory</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Paper Section -->
+    <section id="paper" class="section">
+        <div class="container">
+            <h2 class="section-title">The Paper</h2>
+            <div class="paper-content">
+                <div class="paper-preview">
+                    <div class="paper-icon">&#128220;</div>
+                    <h3>The Protein Folding Problem as Type Inference:<br>Why AlphaFold Works</h3>
+                    <p class="paper-authors">Matthew Long & The YonedaAI Collaboration</p>
+                    <p class="paper-abstract">
+                        We propose a novel theoretical framework for understanding AlphaFold's success.
+                        Protein folding is fundamentally type-safe: Anfinsen's thermodynamic hypothesis
+                        guarantees that amino acid sequences deterministically map to native structures,
+                        analogous to how well-typed programs have unique normal forms. AlphaFold learns
+                        efficient proof search heuristics, not protein physics.
+                    </p>
+                    <a href="https://github.com/MagnetonIO/type-safe-biophysics/blob/main/pdf/TypeSafe_Protein_Folding_Paper.pdf" class="btn btn-primary">Download PDF</a>
+                </div>
+
+                <div class="paper-toc">
+                    <h4>Contents</h4>
+                    <ol>
+                        <li>Introduction</li>
+                        <li>Background</li>
+                        <li>The Type-Theoretic Framework</li>
+                        <li>AlphaFold as Proof Search</li>
+                        <li>Implications for ML Theory</li>
+                        <li>Failure Modes</li>
+                        <li>Computational Complexity</li>
+                        <li>Evolution & Type Safety</li>
+                        <li>Future Directions</li>
+                        <li>Conclusion</li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Key Insights Section -->
+    <section class="section section-dark">
+        <div class="container">
+            <h2 class="section-title">Key Insights</h2>
+
+            <div class="insights-grid">
+                <div class="insight-card">
+                    <blockquote>
+                        "Machine learning systems don't need to discover the laws of physics.
+                        They need to learn efficient <em>navigation</em> of constraint spaces
+                        that physics has already defined."
+                    </blockquote>
+                </div>
+
+                <div class="insight-card">
+                    <blockquote>
+                        "AlphaFold is not discovering protein chemistry. It's learning
+                        <em>proof search heuristics</em> within a space where thermodynamics
+                        guarantees a unique solution exists."
+                    </blockquote>
+                </div>
+
+                <div class="insight-card">
+                    <blockquote>
+                        "The type checker is death. Evolution operates as a dynamically typed
+                        language with the most brutal <em>runtime type checker</em> imaginable."
+                    </blockquote>
+                </div>
+
+                <div class="insight-card">
+                    <blockquote>
+                        "<em>Type safety</em> may be the fundamental axis for predicting
+                        machine learning tractability across domains."
+                    </blockquote>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <span class="logo-symbol">&#128296;</span>
+                    <span class="logo-text">Type-Safe Biophysics</span>
+                    <p>A YonedaAI Research Project</p>
+                </div>
+                <div class="footer-links">
+                    <h4>Resources</h4>
+                    <ul>
+                        <li><a href="https://github.com/MagnetonIO/type-safe-biophysics">GitHub Repository</a></li>
+                        <li><a href="https://github.com/MagnetonIO/type-safe-biophysics/blob/main/pdf/TypeSafe_Protein_Folding_Paper.pdf">Paper (PDF)</a></li>
+                        <li><a href="https://github.com/MagnetonIO/type-safe-biophysics/tree/main/haskell">Haskell Code</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>Related</h4>
+                    <ul>
+                        <li><a href="https://github.com/MagnetonIO/type-safe-physics">Type-Safe Physics</a></li>
+                        <li><a href="https://www.nature.com/articles/s41586-021-03819-2">AlphaFold2 Paper</a></li>
+                        <li><a href="https://ncatlab.org">nLab</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2025 YonedaAI Research Collective. Licensed under CC BY-SA 4.0.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="assets/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 627" width="1200" height="627">
+  <defs>
+    <linearGradient id="bgGrad3" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#0f172a"/>
+      <stop offset="100%" style="stop-color:#1e293b"/>
+    </linearGradient>
+    <linearGradient id="accentGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#10b981"/>
+      <stop offset="50%" style="stop-color:#06b6d4"/>
+      <stop offset="100%" style="stop-color:#6366f1"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1200" height="627" fill="url(#bgGrad3)"/>
+
+  <!-- Top Accent Bar -->
+  <rect x="0" y="0" width="1200" height="8" fill="url(#accentGrad)"/>
+
+  <!-- Content Area -->
+  <g transform="translate(80, 100)">
+    <!-- Logo and Title -->
+    <text x="0" y="0" font-family="system-ui, sans-serif" font-size="24" fill="#10b981" font-weight="600">RESEARCH PAPER</text>
+
+    <!-- Main Title -->
+    <text x="0" y="80" font-family="system-ui, sans-serif" font-size="52" font-weight="bold" fill="white">The Protein Folding Problem</text>
+    <text x="0" y="145" font-family="system-ui, sans-serif" font-size="52" font-weight="bold" fill="white">as Type Inference</text>
+
+    <!-- Subtitle -->
+    <text x="0" y="210" font-family="system-ui, sans-serif" font-size="28" fill="url(#accentGrad)">Why AlphaFold Works and What It Teaches Us About ML</text>
+
+    <!-- Key Insight Box -->
+    <rect x="0" y="250" width="700" height="120" rx="12" fill="#1e293b" stroke="#10b981" stroke-width="2"/>
+    <text x="24" y="295" font-family="system-ui, sans-serif" font-size="20" fill="#94a3b8">Key Insight:</text>
+    <text x="24" y="330" font-family="system-ui, sans-serif" font-size="22" fill="white">"Protein folding is type-safe. AlphaFold learns</text>
+    <text x="24" y="358" font-family="system-ui, sans-serif" font-size="22" fill="white">proof search, not protein physics."</text>
+
+    <!-- Author -->
+    <text x="0" y="420" font-family="system-ui, sans-serif" font-size="20" fill="#64748b">Matthew Long • YonedaAI Research Collective</text>
+  </g>
+
+  <!-- Right Side Visual -->
+  <g transform="translate(900, 180)">
+    <rect x="0" y="0" width="220" height="280" rx="8" fill="#1e293b"/>
+    <text x="110" y="50" font-family="JetBrains Mono, monospace" font-size="14" fill="#6b7280" text-anchor="middle">-- Type Safety</text>
+    <text x="110" y="90" font-family="JetBrains Mono, monospace" font-size="16" fill="#10b981" text-anchor="middle">Sequence</text>
+    <text x="110" y="120" font-family="system-ui, sans-serif" font-size="24" fill="#64748b" text-anchor="middle">↓</text>
+    <text x="110" y="155" font-family="JetBrains Mono, monospace" font-size="16" fill="#06b6d4" text-anchor="middle">fold</text>
+    <text x="110" y="185" font-family="system-ui, sans-serif" font-size="24" fill="#64748b" text-anchor="middle">↓</text>
+    <text x="110" y="220" font-family="JetBrains Mono, monospace" font-size="16" fill="#6366f1" text-anchor="middle">Structure</text>
+    <text x="110" y="260" font-family="system-ui, sans-serif" font-size="16" fill="#10b981" text-anchor="middle">|Structure(s)| = 1 ✓</text>
+  </g>
+
+  <!-- Footer -->
+  <text x="600" y="590" font-family="system-ui, sans-serif" font-size="18" fill="#64748b" text-anchor="middle">Read more at github.com/MagnetonIO/type-safe-biophysics</text>
+</svg>
